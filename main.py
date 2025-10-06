@@ -26,11 +26,12 @@ def generate_frames():
             for (x, y, w, h), weight in zip(faces, levelWeights):
                 if weight > 1.2:  # Adjust threshold
                     cv2.rectangle(frame, (x, y), (x+w, y+h), (255,0,0), 2)
-
-            eyes, _, _ = eye_detect.detectMultiScale3( img_gray,
+                    roi_face = frame[y:y+h, x:x+w]
+                    roi_face_gray = img_gray[y:y+h, x:x+w]
+                    eyes, _, _ = eye_detect.detectMultiScale3( roi_face_gray,
                                 scaleFactor=1.1, minNeighbors=3, outputRejectLevels=True)
-            for ex, ey, ew, eh in eyes:
-                cv2.rectangle(frame, (ex, ey), (ex+ew, ey+eh), (255,0,0), 2)
+                    for ex, ey, ew, eh in eyes:
+                        cv2.rectangle(frame, (x + ex, y + ey), (x + ex + ew, y + ey + eh), (0, 255, 0), 2)
                        
 
 
