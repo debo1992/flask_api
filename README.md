@@ -40,4 +40,9 @@ python3 windows_webcam.py
 ```
 
 
+To Download the YOLOv8 face detector
+```
+wget https://huggingface.co/deepghs/yolo-face/resolve/main/yolov8n-face/model.pt -O yolov8n-face.pt
+```
+
 
