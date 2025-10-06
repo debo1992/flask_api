@@ -20,11 +20,19 @@ def generate_frames():
         else:
             detector = cv2.CascadeClassifier('HaarCascade/haarcascade_frontalface_default.xml')
             eye_detect = cv2.CascadeClassifier('HaarCascade/haarcascade_eye.xml')
-            faces, rejectLevels, levelWeights = detector.detectMultiScale3( cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY),
+            img_gray = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
+            faces, rejectLevels, levelWeights = detector.detectMultiScale3( img_gray,
                                 scaleFactor=1.1, minNeighbors=5, outputRejectLevels=True)
             for (x, y, w, h), weight in zip(faces, levelWeights):
                 if weight > 1.2:  # Adjust threshold
-                    cv2.rectangle(frame, (x, y), (x+w, y+h), (0,255,0), 2)
+                    cv2.rectangle(frame, (x, y), (x+w, y+h), (255,0,0), 2)
+
+            eyes, _, _ = eye_detect.detectMultiScale3( img_gray,
+                                scaleFactor=1.1, minNeighbors=3, outputRejectLevels=True)
+            for ex, ey, ew, eh in eyes:
+                cv2.rectangle(frame, (ex, ey), (ex+ew, ey+eh), (255,0,0), 2)
+                       
+
 
 
             ret, buffer = cv2.imencode('.jpg', frame)
